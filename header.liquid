@@ -1,0 +1,63 @@
+﻿{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 100
+    }
+  ]
+}
+{% endschema %}
+
+<header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+  <div class="container mx-auto">
+    <nav class="flex items-center justify-between px-4 py-3">
+      <a href="{{ routes.root_url }}" class="flex items-center">
+        {% if section.settings.logo %}
+          {{ section.settings.logo | image_url: width: section.settings.logo_width | image_tag:
+            alt: shop.name,
+            width: section.settings.logo_width,
+            height: section.settings.logo_width | divided_by: 2,
+            loading: "eager",
+            class: "h-auto w-auto"
+          }}
+        {% else %}
+          {{ "logo-vitrine-charmosa-D7V7qRSP.png" | asset_url | image_tag:
+            alt: shop.name,
+            width: 100,
+            height: 50,
+            loading: "eager",
+            class: "h-8 w-auto"
+          }}
+        {% endif %}
+      </a>
+
+      <div class="flex items-center space-x-4">
+        <a href="{{ routes.collections_url }}/all" class="text-sm font-medium transition-colors hover:text-primary">
+          Produtos
+        </a>
+        <a href="{{ routes.search_url }}" class="text-sm font-medium transition-colors hover:text-primary">
+          Buscar
+        </a>
+        <a href="/pages/favoritos" class="text-sm font-medium transition-colors hover:text-primary">
+          Favoritos
+        </a>
+        <a href="{{ routes.cart_url }}" class="text-sm font-medium transition-colors hover:text-primary">
+          Carrinho ({{ cart.item_count }})
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

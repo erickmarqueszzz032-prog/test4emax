@@ -1,0 +1,133 @@
+﻿{% schema %}
+{
+  "name": "Hero Slider",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "slide_1",
+      "label": "Slide 1"
+    },
+    {
+      "type": "url",
+      "id": "slide_1_link",
+      "label": "Link do Slide 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_2",
+      "label": "Slide 2"
+    },
+    {
+      "type": "url",
+      "id": "slide_2_link",
+      "label": "Link do Slide 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_3",
+      "label": "Slide 3"
+    },
+    {
+      "type": "url",
+      "id": "slide_3_link",
+      "label": "Link do Slide 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="relative overflow-hidden">
+  <div class="swiper-container">
+    <div class="swiper-wrapper">
+      {% if section.settings.slide_1 %}
+        <div class="swiper-slide">
+          {% if section.settings.slide_1_link %}
+            <a href="{{ section.settings.slide_1_link }}">
+          {% endif %}
+            {{ section.settings.slide_1 | image_url: width: 1920 | image_tag: 
+              loading: "eager",
+              width: 1920,
+              height: 800,
+              class: "w-full h-[500px] object-cover"
+            }}
+          {% if section.settings.slide_1_link %}
+            </a>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="swiper-slide">
+          {{ "hero-first-collection-CQ9MG27B.jpg" | asset_url | image_tag:
+            alt: "First Collection",
+            width: 1920,
+            height: 800,
+            loading: "eager",
+            class: "w-full h-[500px] object-cover"
+          }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.slide_2 %}
+        <div class="swiper-slide">
+          {% if section.settings.slide_2_link %}
+            <a href="{{ section.settings.slide_2_link }}">
+          {% endif %}
+            {{ section.settings.slide_2 | image_url: width: 1920 | image_tag:
+              loading: "lazy",
+              width: 1920,
+              height: 800,
+              class: "w-full h-[500px] object-cover"
+            }}
+          {% if section.settings.slide_2_link %}
+            </a>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="swiper-slide">
+          {{ "hero-charme-estilos-My0yfsUo.jpg" | asset_url | image_tag:
+            alt: "Charme e Estilos",
+            width: 1920,
+            height: 800,
+            loading: "lazy",
+            class: "w-full h-[500px] object-cover"
+          }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.slide_3 %}
+        <div class="swiper-slide">
+          {% if section.settings.slide_3_link %}
+            <a href="{{ section.settings.slide_3_link }}">
+          {% endif %}
+            {{ section.settings.slide_3 | image_url: width: 1920 | image_tag:
+              loading: "lazy",
+              width: 1920,
+              height: 800,
+              class: "w-full h-[500px] object-cover"
+            }}
+          {% if section.settings.slide_3_link %}
+            </a>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="swiper-slide">
+          {{ "hero-basics-essentials-B3jOdXpC.jpg" | asset_url | image_tag:
+            alt: "Basics Essentials",
+            width: 1920,
+            height: 800,
+            loading: "lazy",
+            class: "w-full h-[500px] object-cover"
+          }}
+        </div>
+      {% endif %}
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</section>
